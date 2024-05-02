@@ -1,0 +1,2 @@
+<h1>{{ $todo->name }}</h1>
+<p>{{ $todo->description }}</p>
