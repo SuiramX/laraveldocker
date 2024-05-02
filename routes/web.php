@@ -21,3 +21,7 @@ Route::get('/', function () {
 Route::group(array('prefix' => 'admin'), function () {
     Route::resource('todo', TodoController::class);
 });
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
