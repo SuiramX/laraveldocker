@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Todo extends Model
 {
     use HasFactory;
+    use SoftDeletes;
     protected $assignable = ['name', 'description'];
     protected $fillable = ['name', 'description', 'user_id'];
 }
