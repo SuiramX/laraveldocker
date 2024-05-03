@@ -2,16 +2,19 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Todo;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateTodoRequest extends FormRequest
 {
+    protected $errorBag = 'error';
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return false;
+
+        return $this->user()->can('view', Todo::find($this->input('id')));
     }
 
     /**
