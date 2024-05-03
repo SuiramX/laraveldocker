@@ -10,4 +10,5 @@ class Todo extends Model
 {
     use HasFactory;
     protected $assignable = ['name', 'description'];
+    protected $fillable = ['name', 'description', 'user_id'];
 }

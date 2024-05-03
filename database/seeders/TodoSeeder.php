@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\Todo;
+use App\Models\{User, Todo};
 
 class TodoSeeder extends Seeder
 {
@@ -13,6 +12,7 @@ class TodoSeeder extends Seeder
      */
     public function run(): void
     {
-        Todo::factory()->count(10)->create();
+        $user = User::where("name", "user")->first();
+        Todo::factory()->count(5)->create(['user_id' => $user->id]);
     }
 }
