@@ -71,10 +71,27 @@
                 </div>
             </div>
         </nav>
-
+        <header class='text-center p-4'>
+            
+            @yield('header')
+            @if(session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
+        
+            @if(session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
+        </header>
         <main class="py-4">
             @yield('content')
         </main>
+        <footer>
+            @yield('footer')
+        </footer>
     </div>
 </body>
 </html>

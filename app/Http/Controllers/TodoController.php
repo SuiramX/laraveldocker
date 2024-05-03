@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreTodoRequest;
 use App\Http\Requests\UpdateTodoRequest;
 use App\Models\Todo;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class TodoController extends Controller
 {
@@ -13,7 +15,7 @@ class TodoController extends Controller
      */
     public function index()
     {
-        $todos = Todo::all();
+        $todos = Todo::where("user_id", Auth::id())->get();
         return view("todo.list", compact("todos"));
     }
 
@@ -22,7 +24,7 @@ class TodoController extends Controller
      */
     public function create()
     {
-        //
+        return view('todo.create');
     }
 
     /**
@@ -30,7 +32,13 @@ class TodoController extends Controller
      */
     public function store(StoreTodoRequest $request)
     {
-        //
+        Todo::create([
+            "name" => $request->name,
+            "description" => $request->description,
+            "user_id" => Auth::id()
+        ]);
+        return redirect()->route('todo.index')
+            ->with('success', 'Todo successfully created.');
     }
 
     /**
@@ -38,6 +46,9 @@ class TodoController extends Controller
      */
     public function show(Todo $todo)
     {
+        if (!Gate::allows('show-todo', $todo)) {
+            abort(403);
+        }
         return view("todo.show", ["todo" => $todo]);
     }
 
@@ -46,7 +57,10 @@ class TodoController extends Controller
      */
     public function edit(Todo $todo)
     {
-        //
+        if (!Gate::allows('update-todo', $todo)) {
+            abort(403);
+        }
+        return view("todo.edit", compact("todo"));
     }
 
     /**
@@ -54,7 +68,11 @@ class TodoController extends Controller
      */
     public function update(UpdateTodoRequest $request, Todo $todo)
     {
-        //
+        if (!Gate::allows('update-todo', $todo)) {
+            abort(403);
+        }
+        Todo::find($todo->id)->update(["name" => $request->input('name'), "description" => $request->input('description')]);
+        return redirect()->route('todo.index')->with('success', 'Todo successfully updated.');
     }
 
     /**
@@ -62,6 +80,10 @@ class TodoController extends Controller
      */
     public function destroy(Todo $todo)
     {
-        //
+        $res = $todo->delete();
+        if ($res)
+            return redirect()->route('todo.index')->with('success', 'Todo successfully deleted.');
+        else
+            return redirect()->route('todo.index')->with('error', 'Nothing to delete.');
     }
 }
