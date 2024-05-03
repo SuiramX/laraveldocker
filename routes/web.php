@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\TodoController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\LoggerMiddleWare;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,9 +20,10 @@ Route::get('/', function () {
 });
 
 Route::group(array('prefix' => 'admin'), function () {
-    Route::resource('todo', TodoController::class);
+    Route::resource('todo', TodoController::class)->middleware(["auth", LoggerMiddleware::class]);
 });
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home')->middleware("auth");
+
