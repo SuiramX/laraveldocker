@@ -29,7 +29,7 @@ class TodoPolicy
      */
     public function create(User $user): bool
     {
-        return !empty($user);
+        return true;
     }
 
     /**

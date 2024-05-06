@@ -1,5 +1,13 @@
 # Demonstration Laravel
 
+## But de ce dépôt
+Ce dépôt sert d'example pour les fonctionnalités de base de Laravel : 
+ - Modèle / Vue / Controlleur
+ - Migration / Seeder
+ - Request
+ - Gate & Policies
+
+L'objectif étant tout simplement de réaliser un application permettant de gérer une todolist.
 ## Installation
 
 ```bash
