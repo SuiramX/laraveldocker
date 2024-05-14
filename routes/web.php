@@ -21,9 +21,7 @@ Route::get('/', function () {
 
 Route::group(array('prefix' => 'admin'), function () {
     Route::resource('todo', TodoController::class)->middleware(["auth", LoggerMiddleware::class]);
+    Route::get('category', [App\Http\Controllers\CategoryController::class, 'index'])->name('category.index')->middleware("auth");
 });
 
 Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home')->middleware("auth");
-

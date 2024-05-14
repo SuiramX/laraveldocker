@@ -9,10 +9,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
+    const DEFAULT_CATEGORIES = ['Work', 'IT', 'Home', 'Shopping', 'Friends', 'Tonight'];
+
     use HasFactory;
 
     public function todos(): HasMany
     {
         return $this->hasMany(Todo::class);
+    }
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
     }
 }

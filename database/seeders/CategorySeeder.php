@@ -13,8 +13,8 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        $categories = ['Work', 'Home', 'Shopping'];
-        foreach ($categories as $category) {
+
+        foreach (Category::DEFAULT_CATEGORIES as $category) {
             Category::create(['name' => $category]);
         }
     }

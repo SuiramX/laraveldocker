@@ -31,7 +31,18 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
-
+                        @auth
+                        @if (Route::has('todo.index'))
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('todo.index') }}">{{ __('Todos') }}</a>
+                        </li>
+                        @endif
+                        @if (Route::has('category.index'))
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('category.index') }}">{{ __('Categories') }}</a>
+                        </li>
+                        @endif
+                        @endauth
                     </ul>
 
                     <!-- Right Side Of Navbar -->
