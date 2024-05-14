@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTodoRequest;
 use App\Http\Requests\UpdateTodoRequest;
-use App\Models\Todo;
+use App\Models\{Todo, Category};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
@@ -24,7 +24,8 @@ class TodoController extends Controller
      */
     public function create()
     {
-        return view('todo.create');
+        $categories = Category::pluck("name", "id");
+        return view('todo.create', compact("categories"));
     }
 
     /**
@@ -35,6 +36,7 @@ class TodoController extends Controller
         Todo::create([
             "name" => $request->name,
             "description" => $request->description,
+            "category_id" => $request->category_id,
             "user_id" => Auth::id()
         ]);
         return redirect()->route('todo.index')
@@ -60,7 +62,8 @@ class TodoController extends Controller
         if (!Gate::allows('update-todo', $todo)) {
             abort(403);
         }
-        return view("todo.edit", compact("todo"));
+        $categories = Category::pluck("name", "id");
+        return view("todo.edit", compact("todo", "categories"));
     }
 
     /**
@@ -71,7 +74,11 @@ class TodoController extends Controller
         if (!Gate::allows('update-todo', $todo)) {
             abort(403);
         }
-        Todo::find($todo->id)->update(["name" => $request->input('name'), "description" => $request->input('description')]);
+        Todo::find($todo->id)->update([
+            "name" => $request->input('name'),
+            "description" => $request->input('description'),
+            "category_id" => $request->category_id
+        ]);
         return redirect()->route('todo.index')->with('success', 'Todo successfully updated.');
     }
 

@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'user@example.com', // password = password
         ]);
         $this->call([
+            CategorySeeder::class,
             TodoSeeder::class,
         ]);
     }

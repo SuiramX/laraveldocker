@@ -13,7 +13,7 @@
         <div class="card border-0" style="width: 70vw">
             <img src="https://cdn-icons-png.flaticon.com/512/4345/4345800.png" class="card-img-top" style="max-height: 15vh; object-fit:contain">
             <div class="card-body">
-            <h4 class="card-title text-center">{{  $todo->name }}</h4>
+            <h4 class="card-title text-center">{{  $todo->name }}  <span class="badge text-bg-secondary">{{$todo->category->name}}</span></h4>
             <p class="card-text">{{  $todo->description }}</p>
             <div class="d-flex flex-column ">
                 
