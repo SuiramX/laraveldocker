@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         ]);
         $this->call([
             CategorySeeder::class,
-            TodoSeeder::class,
+                // TodoSeeder::class,
             TagSeeder::class
         ]);
     }
